@@ -10,7 +10,9 @@ type ConcurrentStore struct {
 }
 
 func NewConcurrentStore() *ConcurrentStore {
-	return &ConcurrentStore{}
+	return &ConcurrentStore{
+		bookings: make(map[string]Booking),
+	}
 }
 
 func (cs *ConcurrentStore) Book(b Booking) error {

@@ -1,6 +1,9 @@
 package booking
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 // Common error types
 var (
@@ -9,11 +12,12 @@ var (
 
 // Booking struct represents a confirmed seat booking.
 type Booking struct {
-	ID      string
-	MovieID string
-	SeatID  string
-	UserID  string
-	Status  string
+	ID        string
+	MovieID   string
+	SeatID    string
+	UserID    string
+	Status    string
+	ExpiresAt time.Time
 }
 
 // API expected to be implemented by the booking stores

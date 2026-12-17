@@ -7,7 +7,9 @@ type MemoryStore struct {
 }
 
 func NewMemoryStore() *MemoryStore {
-	return &MemoryStore{}
+	return &MemoryStore{
+		bookings: make(map[string]Booking),
+	}
 }
 
 func (s *MemoryStore) Book(b Booking) error {
